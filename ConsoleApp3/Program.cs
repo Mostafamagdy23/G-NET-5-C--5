@@ -37,30 +37,45 @@ namespace ConsoleApp3
         //        }
         //    }
 
-        static void StudentGradesMatrix()
+        //static void StudentGradesMatrix()
+        //{
+        //    int[,] grades = new int[3, 4];
+        //    double total = 0;
+
+        //    for (int i = 0; i < 3; i++)
+        //    {
+        //        Console.WriteLine($"Student {i + 1}:");
+        //        int sum = 0;
+
+        //        for (int j = 0; j < 4; j++)
+        //        {
+        //            Console.Write($"  Subject {j + 1}: ");
+        //            grades[i, j] = int.Parse(Console.ReadLine());
+        //            sum += grades[i, j];
+        //        }
+
+        //        double avg = sum / 4.0;
+        //        total += avg;
+        //        Console.WriteLine($"Average = {avg}");
+        //    }
+
+        //    Console.WriteLine($"Class Average = {total / 3}");
+        //}
+
+
+        static double Add(double a, double b) => a + b;
+        static double Subtract(double a, double b) => a - b;
+        static double Multiply(double a, double b) => a * b;
+        static double Divide(double a, double b)
         {
-            int[,] grades = new int[3, 4];
-            double total = 0;
-
-            for (int i = 0; i < 3; i++)
+            if (b == 0)
             {
-                Console.WriteLine($"Student {i + 1}:");
-                int sum = 0;
-
-                for (int j = 0; j < 4; j++)
-                {
-                    Console.Write($"  Subject {j + 1}: ");
-                    grades[i, j] = int.Parse(Console.ReadLine());
-                    sum += grades[i, j];
-                }
-
-                double avg = sum / 4.0;
-                total += avg;
-                Console.WriteLine($"Average = {avg}");
+                Console.WriteLine("Cannot divide by zero");
+                return 0;
             }
-
-            Console.WriteLine($"Class Average = {total / 3}");
+            return a / b;
         }
+
 
 
     }
