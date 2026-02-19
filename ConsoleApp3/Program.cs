@@ -63,18 +63,26 @@ namespace ConsoleApp3
         //}
 
 
-        static double Add(double a, double b) => a + b;
-        static double Subtract(double a, double b) => a - b;
-        static double Multiply(double a, double b) => a * b;
-        static double Divide(double a, double b)
+        //static double Add(double a, double b) => a + b;
+        //static double Subtract(double a, double b) => a - b;
+        //static double Multiply(double a, double b) => a * b;
+        //static double Divide(double a, double b)
+        //{
+        //    if (b == 0)
+        //    {
+        //        Console.WriteLine("Cannot divide by zero");
+        //        return 0;
+        //    }
+        //    return a / b;
+        //}
+
+
+        static void CalculateCircle(double radius, out double area, out double circumference)
         {
-            if (b == 0)
-            {
-                Console.WriteLine("Cannot divide by zero");
-                return 0;
-            }
-            return a / b;
+            area = Math.PI * radius * radius;
+            circumference = 2 * Math.PI * radius;
         }
+
 
 
 
