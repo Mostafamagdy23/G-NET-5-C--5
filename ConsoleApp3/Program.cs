@@ -4,38 +4,65 @@ namespace ConsoleApp3
     internal class Program
     {
 
-        enum DayOfWeekCustom
+        //enum DayOfWeekCustom
+        //{
+        //    Saturday,
+        //    Sunday,
+        //    Monday,
+        //    Tuesday,
+        //    Wednesday,
+        //    Thursday,
+        //    Friday
+        //}
+        //static void Main(string[] args)
+        //{
+        //    static void DayEnumDemo()
+        //    {
+        //        Console.Write("Enter a day number (0-6): ");
+        //        int num = int.Parse(Console.ReadLine());
+
+        //        DayOfWeekCustom day = (DayOfWeekCustom)num;
+        //        Console.WriteLine($"Day: {day}");
+
+        //        switch (day)
+        //        {
+        //            case DayOfWeekCustom.Saturday:
+        //            case DayOfWeekCustom.Sunday:
+        //                Console.WriteLine("It's the Weekend");
+        //                break;
+        //            default:
+        //                Console.WriteLine("It's a Workday");
+        //                break;
+
+        //        }
+        //    }
+
+        static void StudentGradesMatrix()
         {
-            Saturday,
-            Sunday,
-            Monday,
-            Tuesday,
-            Wednesday,
-            Thursday,
-            Friday
-        }
-        static void Main(string[] args)
-        {
-            static void DayEnumDemo()
+            int[,] grades = new int[3, 4];
+            double total = 0;
+
+            for (int i = 0; i < 3; i++)
             {
-                Console.Write("Enter a day number (0-6): ");
-                int num = int.Parse(Console.ReadLine());
+                Console.WriteLine($"Student {i + 1}:");
+                int sum = 0;
 
-                DayOfWeekCustom day = (DayOfWeekCustom)num;
-                Console.WriteLine($"Day: {day}");
-
-                switch (day)
+                for (int j = 0; j < 4; j++)
                 {
-                    case DayOfWeekCustom.Saturday:
-                    case DayOfWeekCustom.Sunday:
-                        Console.WriteLine("It's the Weekend");
-                        break;
-                    default:
-                        Console.WriteLine("It's a Workday");
-                        break;
+                    Console.Write($"  Subject {j + 1}: ");
+                    grades[i, j] = int.Parse(Console.ReadLine());
+                    sum += grades[i, j];
                 }
+
+                double avg = sum / 4.0;
+                total += avg;
+                Console.WriteLine($"Average = {avg}");
             }
 
+            Console.WriteLine($"Class Average = {total / 3}");
         }
+
+
     }
+}
 }
