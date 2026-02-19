@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 namespace ConsoleApp3
 {
     internal class Program
@@ -77,13 +78,83 @@ namespace ConsoleApp3
         //}
 
 
-        static void CalculateCircle(double radius, out double area, out double circumference)
+        //static void CalculateCircle(double radius, out double area, out double circumference)
+        //{
+        //    area = Math.PI * radius * radius;
+        //    circumference = 2 * Math.PI * radius;
+        //}
+
+
+
+
+        //----------------------------
+        // mini Student Grade Manager
+        //-----------------------------
+
+        enum Grade
         {
-            area = Math.PI * radius * radius;
-            circumference = 2 * Math.PI * radius;
+            A, B, C, D, F
         }
 
 
+        static Grade GetGrade(int score)
+        {
+            if (score >= 90) return Grade.A;
+            if (score >= 80) return Grade.B;
+            if (score >= 70) return Grade.C;
+            if (score >= 60) return Grade.D;
+            return Grade.F;
+        }
+
+        static double CalculateAverage(int[] scores)
+        {
+            int sum = 0;
+            foreach (int s in scores) sum += s;
+            return (double)sum / scores.Length;
+        }
+
+        static void GetMinMax(int[] scores, out int min, out int max)
+        {
+            min = max = scores[0];
+            foreach (int s in scores)
+            {
+                if (s < min) min = s;
+                if (s > max) max = s;
+            }
+        }
+
+
+        static void StudentGradeManager()
+        {
+            int[] scores = new int[5];
+
+            for (int i = 0; i < 5; i++)
+            {
+                Console.Write($"Enter score for Student {i + 1}: ");
+                scores[i] = int.Parse(Console.ReadLine());
+            }
+
+            Console.WriteLine("\n--- Report ---");
+            for (int i = 0; i < 5; i++)
+            {
+                Console.WriteLine($"Student {i + 1}: {scores[i]} -> Grade: {GetGrade(scores[i])}");
+            }
+
+            Console.WriteLine($"Average: {CalculateAverage(scores)}");
+
+            GetMinMax(scores, out int min, out int max);
+            Console.WriteLine($"Highest Score: {max}");
+            Console.WriteLine($"Lowest Score:  {min}");
+        }
+        //Main method
+        static void Main()
+        {
+            DayEnumDemo();
+            ArrayStatistics();
+            StudentGradesMatrix();
+            CalculatorDemo();
+            StudentGradeManager();
+        }
 
 
     }
